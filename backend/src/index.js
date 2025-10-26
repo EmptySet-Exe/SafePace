@@ -10,7 +10,6 @@ dotenv.config();
 const app = express();
 const port = process.env.PORT || 8000;
 
-connectDB(); // Connect to MongoDB
 
 //// Route (API Endpoints) ////
 
@@ -24,6 +23,7 @@ app.get("/api/test",(req,res) =>
 
 app.listen(port, () =>
     {
+        connectDB(); // Connect to MongoDB
         console.log(`Server is running on PORT ${port}`);
     }
 );
